@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chain-executor"
+version = "1.0.0"
+description = "链式业务执行框架：把初始化、校验、处理、事务编排成一条可追踪、异常隔离的调用链"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+authors = [{ name = "IQDUKE" }]
+keywords = ["chain", "executor", "fluent", "pipeline", "validation"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+# 仅 validate_annotations() 需要；不装也能用核心链路
+annotations = ["pydantic>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
