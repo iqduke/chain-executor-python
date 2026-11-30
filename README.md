@@ -87,7 +87,7 @@ if not result.is_success:
 | `validate_annotations(validator=None)` | 显式校验入口，或自动识别 pydantic v1/v2 模型 |
 | `process(action)` | 业务处理，入参是 `ctx`；抛 `CustomValidationException` 可按自定义提示语中断 |
 | `use_transaction(action)` | 事务包裹，异常即记录为回滚并中断链路 |
-| `on_before` / `on_after` / `on_error` | AOP 式钩子；`on_after` 成败都跑且其异常不污染结果 |
+| `on_before` / `on_after` / `on_error` | AOP 式钩子，均在 `execute()` 内运行；`on_after` 成败都跑且其异常不污染结果 |
 | `execute()` | 产出 `ChainResult`：`is_success` / `error_message` / `data` / `context` / `logs` / `elapsed_ms` |
 
 ## 与 .NET / Java 版的差异
@@ -101,6 +101,7 @@ if not result.is_success:
 
 ## 注意事项
 
+- 步骤在方法被调用时就即时执行，`execute()` 只做汇总；`on_before` 因此拦不住前面已跑过的步骤，前置检查请放链首的 `validate`。
 - 执行器实例非线程安全（`parameters` 用普通 dict），一条链一个实例，不要复用或跨线程共享。
 - 失败即短路：错误产生后所有后续步骤直接跳过，`execute()` 保留第一条错误信息。
 - 钩子里不要再抛业务异常，`on_after` / `on_error` 的异常会被吞掉。

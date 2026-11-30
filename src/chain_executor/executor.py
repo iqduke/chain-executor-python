@@ -87,7 +87,11 @@ class ChainExecutor(Generic[T]):
         return self
 
     def on_before(self, hook: Callable[[ChainContext[T]], Any]) -> "ChainExecutor[T]":
-        """执行前钩子，抛异常即判定链路失败。"""
+        """产出结果前钩子（在 :meth:`execute` 内运行），抛异常即判定链路失败。
+
+        链上步骤是即时执行的，本钩子拦不住前面已跑过的步骤；前置检查请放链首的
+        :meth:`validate`。
+        """
         self._before = hook
         return self
 
