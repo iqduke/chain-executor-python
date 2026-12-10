@@ -142,11 +142,12 @@ cd cshape/ChainExecutor && dotnet test
 | cshape null 委托静默跳过 | 1.10 | 显式记为链路失败，测试钉住 |
 | cshape catch 无条件 SetError 覆盖首错 | 1.3 | 加 `!HasError` 守卫，测试钉住 |
 | cshape `Process` 给 CustomValidationException 加前缀 | 5.3 | 透传原消息，测试钉住 |
-| go `NewValidationFailure` 纯消息被 Sprintf 破坏 | 5.3 | 无 args 时原样使用，测试钉住 |
+| go `NewValidationFailure` 纯消息被 Sprintf 破坏 | 5.3 | 拆为 `NewValidationFailure`（纯消息原样）/ `NewValidationFailuref`（格式化），测试钉住 |
 | go `OnBefore` 失败时跳过 | 6.1 | 无条件运行且守卫首错，与 Java/Python/C# 对齐，测试钉住 |
 | python/go/java README 虚构安装可用性 | 3.4 | 改为本地安装/引用指令 |
 | 规范未版本化 | — | 四仓库根各入库一份逐字副本（6.4） |
 | 无 CI | 4.4 | 四仓库各加 GitHub Actions 工作流（push/PR 触发，跑各自测试命令） |
+| CI 首跑红：python 3.9 在 ubuntu-latest 无构建、go vet 把纯消息构造器误判为 printf 包装器 | 4.6 | 3.9 钉 ubuntu-22.04；构造器拆分纯消息/f 变体（见上行） |
 
 剩余债务：
 
