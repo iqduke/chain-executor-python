@@ -121,7 +121,8 @@ JAVA_HOME="C:\Users\wangqing\.jdks\ms-21.0.12" \
 # Python
 cd python && PYTHONPATH=src python -m unittest discover -s tests
 
-# Go：本机无 SDK，无法验证（见 4.4 的声明要求）
+# Go（SDK 1.27.5 解包于 D:\App\go1.27.5\Go，已入用户 PATH；旧 shell 未生效时用全路径）
+cd go && go vet ./... && go test ./...
 
 # C#
 cd cshape/ChainExecutor && dotnet test
@@ -148,9 +149,6 @@ cd cshape/ChainExecutor && dotnet test
 | 规范未版本化 | — | 四仓库根各入库一份逐字副本（6.4） |
 | 无 CI | 4.4 | 四仓库各加 GitHub Actions 工作流（push/PR 触发，跑各自测试命令） |
 | CI 首跑红：python 3.9 在 ubuntu-latest 无构建、go vet 把纯消息构造器误判为 printf 包装器 | 4.6 | 3.9 钉 ubuntu-22.04；构造器拆分纯消息/f 变体（见上行） |
+| go 本机无 SDK，无法本地验证 | 4.4 | 安装 Go 1.27.5（MSI 管理解包到 `D:\App\go1.27.5`，已入用户 PATH），本地 `go vet` 干净、`go test` 15/15 绿 |
 
-剩余债务：
-
-| 位置 | 违反条款 | 事实 |
-|------|---------|------|
-| go | 4.4 | 本机无 Go SDK，Go 测试无法本地验证，提交说明中须显式声明（CI 已覆盖远程验证） |
+剩余债务：无（2026-12-10 起四语言均可本地验证）。
