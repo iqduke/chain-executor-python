@@ -18,6 +18,9 @@ classifiers = [
     "Topic :: Software Development :: Libraries",
 ]
 
+[project.urls]
+Repository = "https://github.com/iqduke/chain-executor-python"
+
 [project.optional-dependencies]
 # 仅 validate_annotations() 需要；不装也能用核心链路
 annotations = ["pydantic>=1.10"]
