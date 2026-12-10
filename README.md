@@ -7,9 +7,8 @@
 ## 安装
 
 ```bash
-# 未发布到 PyPI，从 GitHub 安装：
-pip install "chain-executor @ git+https://github.com/iqduke/chain-executor-python.git"
-pip install "chain-executor[annotations] @ git+https://github.com/iqduke/chain-executor-python.git"   # 想让 validate_annotations() 自动跑 pydantic
+pip install chain-executor
+pip install chain-executor[annotations]   # 想让 validate_annotations() 自动跑 pydantic
 ```
 
 Python 3.9+。核心模块只用标准库。
