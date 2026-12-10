@@ -7,8 +7,9 @@
 ## 安装
 
 ```bash
-pip install chain-executor            # 核心零依赖
-pip install "chain-executor[annotations]"   # 想让 validate_annotations() 自动跑 pydantic
+# 未发布到 PyPI。clone 后在本仓库目录本地安装：
+pip install .                     # 核心零依赖
+pip install ".[annotations]"      # 想让 validate_annotations() 自动跑 pydantic
 ```
 
 Python 3.9+。核心模块只用标准库。
