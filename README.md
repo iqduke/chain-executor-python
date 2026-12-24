@@ -1,6 +1,6 @@
 # chain-executor (Python)
 
-链式业务执行框架，移植自 [ChainExecutor.Solution](https://github.com/iqduke/ChainExecutor.Solution) 的 `ChainExecutor.NetCoreApp` v2.0（Java 版见 [chain-executor-java](https://github.com/iqduke/chain-executor-java)，`com.iqduke:chain-executor`）。
+链式业务执行框架，移植自 [ChainExecutor.Solution](https://github.com/iqduke/ChainExecutor.Solution) 的 `ChainExecutor.NetCoreApp` v2.0（Java 版见 [chain-executor-java](https://github.com/iqduke/chain-executor-java)，`top.fakehistory:chain-executor`）。
 
 把「初始化 → 校验 → 处理 → 事务」写成一条声明式调用链：任一步失败只记录错误并中断后续步骤，异常不外抛，最终由 `execute()` 汇总成带耗时和全链路日志的结果对象。
 
